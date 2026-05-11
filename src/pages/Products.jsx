@@ -9,6 +9,7 @@ const Products = () => {
     const [categories, setCategories] = useState([]);
     const [selectedCategory, setSelectedCategory] = useState('');
     const [search, setSearch] = useState('');
+    const [loading, setLoading] = useState(true);
     const { user } = useContext(AuthContext);
 
     useEffect(() => {
@@ -24,6 +25,20 @@ const Products = () => {
             setCategories(data.categories);
         } catch (error) {
             console.error('Error fetching products', error);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const handleDelete = async (id, name) => {
+        if (!window.confirm(`Delete product "${name}"? This cannot be undone.`)) return;
+        try {
+            const token = JSON.parse(localStorage.getItem('userInfo'))?.token;
+            const headers = token ? { Authorization: `Bearer ${token}` } : {};
+            await axios.delete(`https://invoice-backend-20wq.onrender.com/api/products/${id}`, { headers });
+            setProducts(products.filter(p => p.id !== id));
+        } catch (error) {
+            alert('Error deleting product: ' + (error.response?.data?.message || error.message));
         }
     };
 
@@ -107,7 +122,7 @@ const Products = () => {
                                             <td className="text-right">
                                                 <div className="table-actions">
                                                     <Link to={`/products/${product.id}/edit`} className="tbl-btn"><i className="fas fa-edit"></i></Link>
-                                                    <button className="tbl-btn tbl-btn--danger"><i className="fas fa-trash"></i></button>
+                                                    <button className="tbl-btn tbl-btn--danger" onClick={() => handleDelete(product.id, product.product_name)}><i className="fas fa-trash"></i></button>
                                                 </div>
                                             </td>
                                         )}
