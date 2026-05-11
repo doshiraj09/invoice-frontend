@@ -305,7 +305,7 @@ const Settings = () => {
                                             <h4 style={{ margin: '0 0 16px', color: '#333', textAlign: 'center' }}>UPI Payment QR</h4>
                                             <div style={{ width: '220px', height: '220px', border: '2px dashed #ddd', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px', background: '#fafafa', overflow: 'hidden' }}>
                                                 {settings.upi_qr_path ? (
-                                                    <img src={`https://invoice-backend-20wq.onrender.com${settings.upi_qr_path}`} alt="UPI QR" style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '8px' }} />
+                                                    <img src={`/static/images/upi_qr.png`} alt="UPI QR" style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '8px' }} />
                                                 ) : (
                                                     <div style={{ textAlign: 'center', color: '#bbb' }}>
                                                         <i className="fas fa-qrcode" style={{ fontSize: '3rem', marginBottom: '8px', display: 'block' }}></i>

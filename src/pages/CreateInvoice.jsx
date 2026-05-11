@@ -327,8 +327,8 @@ const CreateInvoice = () => {
                                 <input type="text" value={user?.email || ''} readOnly className="form-control" style={{ background: '#f8f9fa' }} />
                             </div>
                             <div>
-                                <label className="form-label" style={{ fontSize: '0.8rem', color: '#888' }}>Phone</label>
-                                <input type="text" value={user?.phone || ''} readOnly className="form-control" style={{ background: '#f8f9fa' }} />
+                                <label className="form-label" style={{ fontSize: '0.8rem', color: '#888' }}>Employee ID</label>
+                                <input type="text" value={user?.emp_id || ''} readOnly className="form-control" style={{ background: '#f8f9fa' }} />
                             </div>
                         </div>
                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>

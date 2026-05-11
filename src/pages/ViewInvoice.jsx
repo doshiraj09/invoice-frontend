@@ -278,9 +278,9 @@ const ViewInvoice = () => {
                                             <td className="center" style={{ width: '30%', padding: '6px', borderTop: 'none', borderBottom: 'none', borderRight: 'none' }}>
                                                 <div style={{ fontSize: '9px', fontWeight: 'bold', marginBottom: '6px' }}>Scan QR Code for UPI<br/>Transaction</div>
                                                 {s.upi_qr_path ? (
-                                                    <img src={`https://invoice-backend-20wq.onrender.com${s.upi_qr_path}`} style={{ width: '80px', height: '80px', border: '1px solid #ccc', objectFit: 'contain' }} alt="UPI QR" />
+                                                    <img src={`/static/images/upi_qr.png`} style={{ width: '80px', height: '80px', border: '1px solid #ccc', objectFit: 'contain' }} alt="UPI QR" />
                                                 ) : (
-                                                    <div style={{ width: '80px', height: '80px', border: '1px solid #ccc', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '8px', color: '#999' }}>No QR</div>
+                                                    <img src={`/static/images/upi_qr.png`} style={{ width: '80px', height: '80px', border: '1px solid #ccc', objectFit: 'contain' }} alt="UPI QR" />
                                                 )}
                                             </td>
                                         </tr>

@@ -32,7 +32,9 @@ const Dashboard = () => {
 
     const fetchDashboardData = async () => {
         try {
-            const response = await axios.get('https://invoice-backend-20wq.onrender.com/api/dashboard');
+            const token = JSON.parse(localStorage.getItem('userInfo'))?.token;
+            const headers = token ? { Authorization: `Bearer ${token}` } : {};
+            const response = await axios.get('https://invoice-backend-20wq.onrender.com/api/dashboard', { headers });
             const data = response.data;
             setStats(data.stats || {});
             setRecentInvoices(data.recent_invoices || []);
