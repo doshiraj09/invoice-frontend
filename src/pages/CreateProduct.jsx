@@ -33,10 +33,15 @@ const CreateProduct = () => {
         }
     }, [id]);
 
+    const getAuthHeaders = () => {
+        const info = JSON.parse(localStorage.getItem('userInfo'));
+        return info?.token ? { Authorization: `Bearer ${info.token}` } : {};
+    };
+
     const fetchProduct = async () => {
         try {
             setLoading(true);
-            const response = await axios.get(`https://invoice-backend-20wq.onrender.com/api/products/${id}`);
+            const response = await axios.get(`https://invoice-backend-20wq.onrender.com/api/products/${id}`, { headers: getAuthHeaders() });
             setProduct(response.data);
         } catch (error) {
             console.error('Error fetching product:', error);
@@ -61,10 +66,10 @@ const CreateProduct = () => {
         
         try {
             if (isEditMode) {
-                await axios.put(`https://invoice-backend-20wq.onrender.com/api/products/${id}`, product);
+                await axios.put(`https://invoice-backend-20wq.onrender.com/api/products/${id}`, product, { headers: getAuthHeaders() });
                 alert('Product updated successfully!');
             } else {
-                await axios.post('https://invoice-backend-20wq.onrender.com/api/products', product);
+                await axios.post('https://invoice-backend-20wq.onrender.com/api/products', product, { headers: getAuthHeaders() });
                 alert('Product created successfully!');
             }
             navigate('/products');
